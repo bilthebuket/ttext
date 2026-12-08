@@ -583,7 +583,7 @@ static Coordinate handle_d(EditorState* es)
 	}
 
 	int x = 0;
-	for (char c = pt_iterate(&pi); c != '\n'; c = pt_iterate(&pi), x++) {}
+	for (char c = pt_iterate(&pi); c != '\n' && c != '\0'; c = pt_iterate(&pi), x++) {}
 
 	r.x = 0;
 	r.y = t->y;

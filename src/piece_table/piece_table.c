@@ -1036,8 +1036,8 @@ void pt_rm_on_boundary(PieceTable* pt, int start_index, int end_index)
 			pt_undo_update(pt, u);
 		}
 
-		int store = num_chars_removing;
-		num_chars_removing -= finder.global_char_index + p->len - start_index;
+		int removing_this_iteration = finder.global_char_index + p->len - start_index;
+		num_chars_removing -= removing_this_iteration;
 
 		for (int i = 0; start_index + i < finder.global_char_index + p->len; i++)
 		{
@@ -1047,8 +1047,8 @@ void pt_rm_on_boundary(PieceTable* pt, int start_index, int end_index)
 				p->lines_inside--;
 			}
 		}
-		p->chars_contained -= store;
-		p->len -= store;
+		p->chars_contained -= removing_this_iteration;
+		p->len -= removing_this_iteration;
 
 		tree_recursive_update_to_root(t, &piece_update_info);
 	}
